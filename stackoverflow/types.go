@@ -77,21 +77,21 @@ type wireAnswer struct {
 }
 
 type wireTag struct {
-	Name           string `json:"name"`
-	Count          int    `json:"count"`
-	HasSynonyms    bool   `json:"has_synonyms"`
+	Name            string `json:"name"`
+	Count           int    `json:"count"`
+	HasSynonyms     bool   `json:"has_synonyms"`
 	IsModeratorOnly bool   `json:"is_moderator_only"`
 }
 
 type wireUser struct {
-	UserID        int       `json:"user_id"`
-	DisplayName   string    `json:"display_name"`
-	Reputation    int       `json:"reputation"`
-	Location      string    `json:"location"`
-	CreationDate  int64     `json:"creation_date"`
-	Link          string    `json:"link"`
-	AnswerCount   int       `json:"answer_count"`
-	QuestionCount int       `json:"question_count"`
+	UserID        int    `json:"user_id"`
+	DisplayName   string `json:"display_name"`
+	Reputation    int    `json:"reputation"`
+	Location      string `json:"location"`
+	CreationDate  int64  `json:"creation_date"`
+	Link          string `json:"link"`
+	AnswerCount   int    `json:"answer_count"`
+	QuestionCount int    `json:"question_count"`
 }
 
 func toQuestion(w wireQuestion) Question {
