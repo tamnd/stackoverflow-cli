@@ -1,0 +1,10 @@
+title       = "so"
+baseURL     = "https://stackoverflow-cli.tamnd.com/"
+description = "A command line for Stack Overflow."
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/stackoverflow-cli"
