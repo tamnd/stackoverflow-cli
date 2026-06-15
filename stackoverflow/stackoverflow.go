@@ -412,6 +412,21 @@ func (c *Client) Tags(ctx context.Context, sort string, limit int) ([]Tag, error
 	return out, nil
 }
 
+// GetQuestion fetches a single question by its numeric id.
+func (c *Client) GetQuestion(ctx context.Context, questionID int) (Question, error) {
+	path := fmt.Sprintf("/questions/%d", questionID)
+	rawURL := c.buildURL(path, nil)
+
+	env, err := decodeEnvelope[wireQuestion](ctx, c, rawURL)
+	if err != nil {
+		return Question{}, err
+	}
+	if len(env.Items) == 0 {
+		return Question{}, ErrNotFound
+	}
+	return toQuestion(env.Items[0]), nil
+}
+
 // User fetches a user profile by numeric id.
 func (c *Client) User(ctx context.Context, userID int) (User, error) {
 	path := fmt.Sprintf("/users/%d", userID)
